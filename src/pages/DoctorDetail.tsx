@@ -85,7 +85,7 @@ export default function DoctorDetail() {
     return (
       <div className="page">
         <div className="card confirmation">
-          <p className="eyebrow">تم الحجز</p>
+          <p className="eyebrow">تم الحجز (تجريبي)</p>
           <h1>كود الحجز {booked.code}</h1>
           <p className="lede">
             {doctor.name} · {formatArabicDate(parseDateKey(booked.date))} · {formatTime12(booked.time)}
@@ -139,6 +139,9 @@ export default function DoctorDetail() {
 
         <form className="card booking-form" onSubmit={submit} noValidate>
           <h2>اختار ميعاد</h2>
+          <p className="demo-note">
+            صفحة عرض: الحجز بيتحفظ على جهازك بس (مفيش سيرفر)، والكود تجريبي ومش بيوصل لأي عيادة.
+          </p>
 
           <div className="day-strip" role="list">
             {days.map((item) => {

@@ -9,6 +9,10 @@ daily board to mark arrivals, no-shows and cancellations.
 
 **Live demo:** https://wgomaa.github.io/eyadaty-clinic-app/
 
+> **Demo notice.** This is a portfolio demo. Doctors, prices, branches and appointments are made-up
+> sample data, bookings are stored in the browser's `localStorage` only, and no clinic receives them.
+> The admin page is open by design for the demo and has no real permissions.
+
 ## Screenshots
 
 ![Home page](docs/home.png)

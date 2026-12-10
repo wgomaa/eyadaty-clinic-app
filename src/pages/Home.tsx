@@ -18,6 +18,9 @@ export default function Home() {
           <p className="lede">
             اختار التخصص، شوف أقرب ميعاد فاضي، وأكد الحجز من غير مكالمات ولا انتظار على التليفون.
           </p>
+          <p className="demo-note">
+            ديمو للبورتفوليو: الحجز بيتم على جهازك بس، ومفيش أي بيانات بتتبعت لأي عيادة.
+          </p>
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/doctors">
               ابدأ الحجز

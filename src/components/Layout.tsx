@@ -11,6 +11,10 @@ const links = [
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="app">
+      <div className="demo-banner" role="note">
+        <strong>نسخة عرض (Demo)</strong> — دي نسخة تجريبية للبورتفوليو: الأطباء والمواعيد والأسعار كلها بيانات وهمية،
+        ومفيش أي عيادة حقيقية بتستقبل الحجوزات.
+      </div>
       <header className="site-header">
         <Link to="/" className="brand">
           <span className="brand-mark">عيادتي</span>
