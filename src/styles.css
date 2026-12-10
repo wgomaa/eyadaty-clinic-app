@@ -256,9 +256,16 @@ main {
 }
 
 .specialty-icon {
-  font-size: 1.6rem;
-  display: block;
-  margin-bottom: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .card-meta {
@@ -619,14 +626,16 @@ main {
   color: var(--ink-soft);
 }
 
+.table-wrap {
+  overflow-x: auto;
+}
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
   font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-table th,
@@ -669,9 +678,11 @@ main {
     position: static;
   }
 
-  .admin-table {
-    display: block;
+  .table-wrap {
     overflow-x: auto;
+  }
+
+  .admin-table {
     white-space: nowrap;
   }
 }

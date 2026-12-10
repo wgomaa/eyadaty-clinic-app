@@ -18,11 +18,11 @@ export const branches: Branch[] = [
 ];
 
 export const specialties: Specialty[] = [
-  { id: 'dental', name: 'أسنان', nameEn: 'Dentistry', icon: '🦷', summary: 'فحص، حشو، تنظيف وتقويم' },
-  { id: 'derma', name: 'جلدية', nameEn: 'Dermatology', icon: '✨', summary: 'بشرة، شعر وحساسية جلدية' },
-  { id: 'pediatrics', name: 'أطفال', nameEn: 'Pediatrics', icon: '🧒', summary: 'متابعة نمو، تطعيمات وحالات حادة' },
-  { id: 'ortho', name: 'عظام', nameEn: 'Orthopedics', icon: '🦴', summary: 'إصابات، مفاصل وآلام الظهر' },
-  { id: 'internal', name: 'باطنة', nameEn: 'Internal medicine', icon: '🩺', summary: 'ضغط، سكر ومتابعة عامة' },
+  { id: 'dental', name: 'أسنان', nameEn: 'Dentistry', icon: 'س', summary: 'فحص، حشو، تنظيف وتقويم' },
+  { id: 'derma', name: 'جلدية', nameEn: 'Dermatology', icon: 'ج', summary: 'بشرة، شعر وحساسية جلدية' },
+  { id: 'pediatrics', name: 'أطفال', nameEn: 'Pediatrics', icon: 'ط', summary: 'متابعة نمو، تطعيمات وحالات حادة' },
+  { id: 'ortho', name: 'عظام', nameEn: 'Orthopedics', icon: 'ع', summary: 'إصابات، مفاصل وآلام الظهر' },
+  { id: 'internal', name: 'باطنة', nameEn: 'Internal medicine', icon: 'ب', summary: 'ضغط، سكر ومتابعة عامة' },
 ];
 
 export const doctors: Doctor[] = [

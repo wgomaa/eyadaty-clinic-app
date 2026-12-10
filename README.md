@@ -9,6 +9,20 @@ daily board to mark arrivals, no-shows and cancellations.
 
 **Live demo:** https://wgomaa.github.io/eyadaty-clinic-app/
 
+## Screenshots
+
+![Home page](docs/home.png)
+
+*Home — specialties, the two branches, and the four steps of a booking.*
+
+![Doctor page with the slot picker](docs/booking.png)
+
+*Doctor page — free times built from the doctor's shift and filtered against confirmed bookings.*
+
+![Clinic board](docs/clinic-board.png)
+
+*Clinic board — one day at a time, with statuses and expected revenue.*
+
 ## Features
 
 - **Specialties → doctors → slots.** Five specialties, two branches, eight doctors with their own

@@ -3,6 +3,7 @@ import { findBranch, findDoctor } from '../data/clinic';
 import { formatArabicDate, formatTime12, parseDateKey, startOfToday, toDateKey } from '../lib/date';
 import { appointmentsOn } from '../lib/booking';
 import { useBooking } from '../lib/booking-context';
+import { statusLabels } from '../lib/status';
 
 export default function Admin() {
   const { appointments, setStatus } = useBooking();
@@ -45,6 +46,7 @@ export default function Admin() {
       {dayAppointments.length === 0 ? (
         <p className="empty">مفيش حجوزات في اليوم ده.</p>
       ) : (
+        <div className="table-wrap">
         <table className="admin-table">
           <thead>
             <tr>
@@ -67,7 +69,7 @@ export default function Admin() {
                 <td>{findDoctor(item.doctorId)?.name}</td>
                 <td>{findBranch(item.branchId)?.name}</td>
                 <td>
-                  <span className={`badge badge-${item.status}`}>{item.status}</span>
+                  <span className={`badge badge-${item.status}`}>{statusLabels[item.status]}</span>
                 </td>
                 <td className="table-actions">
                   <button type="button" className="btn btn-small" onClick={() => setStatus(item.id, 'completed')}>
@@ -84,6 +86,7 @@ export default function Admin() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
 
       <p className="note">

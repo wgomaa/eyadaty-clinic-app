@@ -2,14 +2,7 @@ import { Link } from 'react-router-dom';
 import { findBranch, findDoctor } from '../data/clinic';
 import { formatArabicDate, formatTime12, parseDateKey, startOfToday, toDateKey } from '../lib/date';
 import { useBooking } from '../lib/booking-context';
-import type { AppointmentStatus } from '../types';
-
-const statusLabels: Record<AppointmentStatus, string> = {
-  confirmed: 'مؤكد',
-  cancelled: 'ملغي',
-  completed: 'تم',
-  'no-show': 'لم يحضر',
-};
+import { statusLabels } from '../lib/status';
 
 export default function MyBookings() {
   const { appointments, cancel } = useBooking();
