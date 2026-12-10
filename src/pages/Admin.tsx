@@ -1,0 +1,94 @@
+import { useState } from 'react';
+import { findBranch, findDoctor } from '../data/clinic';
+import { formatArabicDate, formatTime12, parseDateKey, startOfToday, toDateKey } from '../lib/date';
+import { appointmentsOn } from '../lib/booking';
+import { useBooking } from '../lib/booking-context';
+
+export default function Admin() {
+  const { appointments, setStatus } = useBooking();
+  const [day, setDay] = useState(toDateKey(startOfToday()));
+
+  const dayAppointments = appointmentsOn(appointments, day);
+  const confirmed = dayAppointments.filter((item) => item.status === 'confirmed').length;
+  const revenue = dayAppointments
+    .filter((item) => item.status === 'confirmed' || item.status === 'completed')
+    .reduce((total, item) => total + item.fee, 0);
+
+  return (
+    <div className="page">
+      <div className="page-head">
+        <h1>لوحة الإدارة</h1>
+        <p className="lede">جدول العيادة ليوم واحد: تأكيد الحضور، تسجيل الغياب والإلغاء.</p>
+      </div>
+
+      <div className="filters">
+        <label className="field">
+          <span>اليوم</span>
+          <input type="date" value={day} onChange={(event) => setDay(event.target.value)} />
+        </label>
+        <div className="stat-card">
+          <strong>{dayAppointments.length}</strong>
+          <span>حجز</span>
+        </div>
+        <div className="stat-card">
+          <strong>{confirmed}</strong>
+          <span>مؤكد</span>
+        </div>
+        <div className="stat-card">
+          <strong>{revenue}</strong>
+          <span>جنيه متوقع</span>
+        </div>
+      </div>
+
+      <h2>{formatArabicDate(parseDateKey(day))}</h2>
+
+      {dayAppointments.length === 0 ? (
+        <p className="empty">مفيش حجوزات في اليوم ده.</p>
+      ) : (
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>الميعاد</th>
+              <th>المريض</th>
+              <th>الدكتور</th>
+              <th>الفرع</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dayAppointments.map((item) => (
+              <tr key={item.id}>
+                <td>{formatTime12(item.time)}</td>
+                <td>
+                  {item.patientName}
+                  <small className="card-meta"> {item.patientPhone}</small>
+                </td>
+                <td>{findDoctor(item.doctorId)?.name}</td>
+                <td>{findBranch(item.branchId)?.name}</td>
+                <td>
+                  <span className={`badge badge-${item.status}`}>{item.status}</span>
+                </td>
+                <td className="table-actions">
+                  <button type="button" className="btn btn-small" onClick={() => setStatus(item.id, 'completed')}>
+                    تم
+                  </button>
+                  <button type="button" className="btn btn-small" onClick={() => setStatus(item.id, 'no-show')}>
+                    لم يحضر
+                  </button>
+                  <button type="button" className="btn btn-small btn-danger" onClick={() => setStatus(item.id, 'cancelled')}>
+                    إلغاء
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      <p className="note">
+        في النسخة الحقيقية الصفحة دي بتتقفل بتسجيل دخول للعيادة؛ هنا للعرض بس.
+      </p>
+    </div>
+  );
+}
