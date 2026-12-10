@@ -98,6 +98,10 @@ npm run build
 - [ ] SMS/WhatsApp reminder stub behind an interface
 - [ ] Playwright smoke test for the booking flow
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ---
 
 Built by [Wael Gomaa](https://wael-portfolio.surge.sh) — front-end developer, Qena, Egypt.
